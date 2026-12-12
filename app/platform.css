@@ -47,3 +47,37 @@
 }
 @media(prefers-reduced-motion:reduce){.filter-panel-content{transition:none}.hero-copy h1{animation:none}.scroll-reveal{opacity:1;transform:none;transition:none}}
 
+:root { --slate: #44494C; }
+
+.site-footer,
+.cta-band {
+  background: var(--slate);
+}
+
+.site-footer .footer-intro p,
+.site-footer .footer-intro small,
+.site-footer .footer-main h2,
+.site-footer .footer-bottom {
+  color: var(--grey-200);
+}
+
+.home-property-intro {
+  padding-block: clamp(40px, 6vw, 76px);
+  border-bottom: 1px solid var(--line);
+}
+
+.home-property-intro h2 {
+  color: var(--slate);
+  margin-top: 0;
+}
+
+.home-property-intro p {
+  max-width: 68ch;
+  margin: 16px 0 0;
+}
+
+.home-property-intro a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
