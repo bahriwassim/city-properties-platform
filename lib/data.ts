@@ -1,3 +1,4 @@
+import { siteContent, type Office } from '@/data/site-content';
 ﻿import { createClient } from '@/lib/supabase/server';
 import type { Property, ListingType } from '@/types/database';
 import { LISTINGS } from '@/data/listings';
@@ -68,10 +69,10 @@ export async function getDevelopment(slug: string) {
   return { data, error: error?.message ?? null };
 }
 
-type SiteSettings = { telephone: string; email: string; offices: { address: string }[]; social_links: Record<string, string>; company_description: string; default_seo_title: string; default_seo_description: string };
+type SiteSettings = { telephone: string; email: string; offices: Office[]; social_links: Record<string, string>; company_description: string; default_seo_title: string; default_seo_description: string };
 
 export async function getSiteSettings(): Promise<SiteSettings> {
-  const fallback: { telephone: string; email: string; offices: { address: string }[]; social_links: Record<string, string>; company_description: string; default_seo_title: string; default_seo_description: string } = { telephone: '01 459 5941', email: 'info@cityproperties.ie', offices: [{address:'12 Lower Hatch St, Dublin 2'},{address:'Citywest Business Centre, Citywest, Co Dublin'},{address:'Botanic Court, Botanic Road, Glasnevin, Dublin 9'}], social_links: {}, company_description:'Residential and commercial property services across Dublin.', default_seo_title:'City Properties | Dublin Property, Considered', default_seo_description:'Residential, commercial and lettings property services across Dublin.' };
+  const fallback: { telephone: string; email: string; offices: Office[]; social_links: Record<string, string>; company_description: string; default_seo_title: string; default_seo_description: string } = { telephone: '01 459 5941', email: 'info@cityproperties.ie', offices: siteContent.offices.items, social_links: {}, company_description:'Residential and commercial property services across Dublin.', default_seo_title:'City Properties | Dublin Property, Considered', default_seo_description:'Residential, commercial and lettings property services across Dublin.' };
   const supabase: any = await createClient();
   if (!supabase) return fallback;
   const {data,error}=await supabase.from('site_settings').select('*').eq('id',true).maybeSingle();

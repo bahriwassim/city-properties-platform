@@ -1,7 +1,7 @@
 ﻿import type { Metadata } from 'next';
 import { PageHeader } from '@/components/site/page-header';
 import { PAGE_HEADERS } from '@/data/page-headers';
-import { ValuationCTA } from '@/components/site/valuation-cta';
+import Link from 'next/link';
 import { PropertyFilters } from '@/components/properties/filters';
 import { FilterPanel } from '@/components/properties/filter-panel';
 import { PropertyGrid } from '@/components/properties/property-grid';
@@ -9,8 +9,8 @@ import { PropertyDisplay } from '@/components/properties/property-display';
 import { SectionHeading } from '@/components/site/section-heading';
 import { getProperties,normalizeSearchParams } from '@/lib/data';
 import { EmptyAlert } from '@/components/site/empty-alert';
-export const metadata:Metadata={title:'Homes to Rent in Dublin',description:'Browse houses and apartments to rent in Dublin with City Properties. Check current listings and get in touch about a rental.'};
-export default async function LettingsPage({searchParams}:{searchParams:Promise<Record<string,string|string[]|undefined>>}){const params=normalizeSearchParams(await searchParams);const {data,error}=await getProperties({listing:'rent',filters:params});return <><PageHeader eyebrow="Homes to rent · Dublin" title={'Homes to\nrent'} accentWord="rent" intro="Search homes currently available to rent across Dublin." secondaryCta={{label:'Request a letting valuation',href:'/valuation?type=let'}} {...PAGE_HEADERS.lettings}/><section className="catalogue wrap"><FilterPanel><PropertyFilters searchParams={params} listing="rent"/></FilterPanel><div className="catalogue-list-head"><SectionHeading eyebrow="Lettings" title="Available rentals"><p>Search for a house or apartment to rent in Dublin by location, monthly budget or number of bedrooms. If you find a place you like, open the listing to see the details and send an enquiry.</p></SectionHeading></div>{error?<div className="empty-inline">Rentals are unavailable just now. <ValuationCTA location="lettings-load-error" type="let">Contact our team</ValuationCTA></div>:data.length?<PropertyDisplay initial={params.view}><PropertyGrid properties={data}/></PropertyDisplay>:<EmptyAlert interest="residential lettings"/>}</section></>}
+export const metadata:Metadata={title:'Dublin houses and apartments to rent',description:'Find a home to rent in Dublin by area and monthly budget. Enquire about availability or arrange a viewing.'};
+export default async function LettingsPage({searchParams}:{searchParams:Promise<Record<string,string|string[]|undefined>>}){const params=normalizeSearchParams(await searchParams);const {data,error}=await getProperties({listing:'rent',filters:params});return <><PageHeader eyebrow="Homes to rent · Dublin" title={'Rent a home\nin Dublin'} accentWord="Dublin" intro="Start with your monthly budget and the areas that suit your commute. Ask us when a property is available to move into." secondaryCta={{label:'Landlord? Request a rental estimate',href:'/valuation?type=let'}} {...PAGE_HEADERS.lettings}/><section className="catalogue wrap"><FilterPanel><PropertyFilters searchParams={params} listing="rent"/></FilterPanel><div className="catalogue-list-head"><SectionHeading eyebrow="Lettings" title="Homes to rent"><p>Found a place you like? Send an enquiry from the listing with your preferred move-in date.</p></SectionHeading></div>{error?<div className="empty-inline">Rentals are unavailable just now. <Link href="/contact">Talk to our lettings team</Link></div>:data.length?<PropertyDisplay initial={params.view}><PropertyGrid properties={data}/></PropertyDisplay>:<EmptyAlert interest="residential lettings"/>}</section></>}
 
 
 

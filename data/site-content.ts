@@ -2,7 +2,7 @@ export type Testimonial = { quote: string; clientName: string; area: string; dat
 export type PressItem = { title: string; source: string; url: string; date: string };
 export type TeamMember = { name: string; role: string; photo: string; bio?: string; phone?: string; email?: string };
 export type AdviceItem = { title: string; category: string; summary: string; url: string };
-export type Office = { name: string; area: string; address: string; phone: string; directionsUrl: string };
+export type Office = { name: string; area: string; address: string; phone: string; directionsUrl: string; mapLabel: string };
 
 export const siteContent = {
   testimonials: { published: false, items: [] as Testimonial[] },
@@ -11,10 +11,18 @@ export const siteContent = {
   advice: { published: false, items: [] as AdviceItem[] },
   responseTime: { published: false, value: '' as string },
   offices: { published: true, items: [
-    { name: 'Lower Hatch Street', area: 'Dublin 2', address: '12 Lower Hatch St, Dublin 2', phone: '01 459 5941', directionsUrl: 'https://maps.google.com/?q=12+Lower+Hatch+Street+Dublin+2' },
-    { name: 'Citywest', area: 'Dublin 24', address: 'Citywest Business Centre, Citywest, Co Dublin', phone: '01 459 5941', directionsUrl: 'https://maps.google.com/?q=Citywest+Business+Centre+Dublin' },
-    { name: 'Botanic Court', area: 'Dublin 9', address: 'Botanic Court, Botanic Road, Glasnevin, Dublin 9', phone: '01 459 5941', directionsUrl: 'https://maps.google.com/?q=Botanic+Court+Botanic+Road+Glasnevin+Dublin+9' },
-  ] as Office[] },
+    { name: 'Lower Hatch Street', area: 'Dublin 2', address: '12 Lower Hatch Street, Dublin 2' },
+    { name: 'Newlands House', area: 'Co. Dublin',
+      // The building name resolves to a different Newlands House on Knockmeenagh Road.
+      mapQuery: 'Baldonnell Rd, Baldonnell, Dublin', mapLabel: 'View Baldonnell Road on Maps',
+      address: 'Newlands House, Baldonnell Road, Baldonnell, Co. Dublin' },
+    { name: 'Botanic Court', area: 'Dublin 9', mapQuery: 'Botanic Court, Glasnevin, Dublin, Ireland', address: 'Botanic Court, Botanic Road, Glasnevin, Dublin 9' },
+  ].map((office): Office => ({
+    ...office,
+    phone: '01 459 5941',
+    directionsUrl: 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(office.mapQuery ?? office.address + ', Ireland'),
+    mapLabel: office.mapLabel ?? 'View on Maps',
+  })) },
 };
 
 const forbidden = /\[|placeholder|to be supplied|TODO/i;
