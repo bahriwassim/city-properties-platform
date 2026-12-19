@@ -125,7 +125,7 @@ create table public.site_settings (
   id boolean primary key default true check (id),
   telephone text not null default '01 459 5941',
   email text not null default 'info@cityproperties.ie',
-  offices jsonb not null default '[{"address":"12 Lower Hatch St, Dublin 2"},{"address":"Citywest Business Centre, Citywest, Co Dublin"},{"address":"Botanic Court, Botanic Road, Glasnevin, Dublin 9"}]',
+  offices jsonb not null default '[{"address":"23 Lower Baggot Street, Dublin 2"},{"address":"Botanic Court, Glasnevin, Dublin 9"}]',
   social_links jsonb not null default '{}',
   company_description text not null default 'Residential and commercial property services across Dublin.',
   default_seo_title text not null default 'City Properties | Dublin Property, Considered',

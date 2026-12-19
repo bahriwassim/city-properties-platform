@@ -1,5 +1,6 @@
 'use client';
 
+import { OfficeAddress } from '@/components/site/office-address';
 import Link from 'next/link';
 import { FormEvent, useState } from 'react';
 import { ValuationCTA } from '@/components/site/valuation-cta';
@@ -34,7 +35,7 @@ export function ValuationForm({ initial = {}, offices }: { initial?: Partial<Val
       setStatus('success');
     } catch (error) { setServerError(error instanceof Error ? error.message : 'We could not send your request.'); setStatus('error'); }
   }
-  if (status === 'success') return <div className="valuation-result" role="status" aria-live="polite"><span className="eyebrow">Request received</span><h2>Thank you</h2><p>Your valuation request has been received. One of our team will be in touch.</p><a className="valuation-success-phone" href="tel:+35314595941">Call 01 459 5941</a><div className="valuation-success-offices">{offices.map((office) => <p key={office.name}><strong>{office.name}</strong><br/>{office.address}</p>)}</div><Link className="button button-dark" href="/">Back to homepage <span>↗</span></Link></div>;
+  if (status === 'success') return <div className="valuation-result" role="status" aria-live="polite"><span className="eyebrow">Request received</span><h2>Thank you</h2><p>Your valuation request has been received. One of our team will be in touch.</p><a className="valuation-success-phone" href="tel:+35314595941">Call 01 459 5941</a><div className="valuation-success-offices">{offices.map((office) => <p key={office.name}><strong>{office.name}</strong><br/><OfficeAddress office={office}/></p>)}</div><Link className="button button-dark" href="/">Back to homepage <span>↗</span></Link></div>;
   if (status === 'error') return <div className="valuation-result valuation-result--error" role="alert"><span className="eyebrow">Unable to send</span><h2>Your request hasn’t gone through.</h2><p>{serverError || 'Please try again or contact our team.'}</p><div className="valuation-result-actions"><button className="button button-dark" onClick={() => setStatus('form')}>Try again</button><Link href="/contact">Contact our team</Link></div></div>;
   return <form className="valuation-request-form" onSubmit={submit} noValidate>
     {submitted && Object.keys(errors).length > 0 && <p className="valuation-error-summary" role="alert" aria-live="assertive">Please complete the required fields.</p>}

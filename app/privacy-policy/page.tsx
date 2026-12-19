@@ -1,3 +1,4 @@
+import { OfficeBlocks } from '@/components/site/office-address';
 import type { Metadata } from 'next';
 import { PageHeader } from '@/components/site/page-header';
 import { PAGE_HEADERS } from '@/data/page-headers';
@@ -8,6 +9,6 @@ export default function PrivacyPolicyPage() { return <><PageHeader eyebrow="City
   <h2>How we use your information</h2><p>We use these details to respond to your enquiry, discuss a property or service you asked about, and manage the related communication. We do not use enquiry details for unrelated marketing without an appropriate basis.</p>
   <h2>Storage and service providers</h2><p>Contact and viewing enquiries are handled through the website’s database and hosting services. Valuation requests are sent to City Properties through its email delivery provider, Resend. Access is limited to authorised users and service providers needed to respond to your request. We retain information only for as long as needed for the enquiry and any applicable legal obligations.</p>
   <h2>Your choices and rights</h2><p>You may ask to access, correct or delete personal information you have sent us, or raise a concern about its use. Some records may need to be retained where the law requires it.</p>
-  <h2>Contact</h2><p>For privacy requests, contact City Properties at <a href="mailto:info@cityproperties.ie">info@cityproperties.ie</a> or 01 459 5941. Our listed office address is 12 Lower Hatch St, Dublin 2.</p>
+  <h2>Contact</h2><p>For privacy requests, contact City Properties at <a href="mailto:info@cityproperties.ie">info@cityproperties.ie</a> or 01 459 5941.</p><OfficeBlocks/>
   <p className="legal-note">This page describes the website’s intended enquiry handling. Before launch, City Properties should confirm its retention periods, service-provider details and any additional processing used in production.</p>
 </article></main></>; }

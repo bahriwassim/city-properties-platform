@@ -1,3 +1,4 @@
+import { OfficeAddress } from '@/components/site/office-address';
 import type { Metadata } from 'next';
 import Image from 'next/image';
 import { PageHeader } from '@/components/site/page-header';
@@ -36,7 +37,7 @@ export default async function ValuationPage({ searchParams }: { searchParams: Pr
   return <>
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema).replace(/</g, '\\u003c') }} />
     <PageHeader title={copy.home.valuationTitle} accentWord="worth?" eyebrow="Selling or letting in Dublin" intro={copy.home.valuationIntro} image={PAGE_HEADERS.valuation.image} imageAlt={PAGE_HEADERS.valuation.imageAlt} focalPoint={PAGE_HEADERS.valuation.focalPoint} tall valuationLayout>
-      <ul className="valuation-points"><li>Sale and rental estimates</li><li>Three Dublin offices</li><li>Residential, commercial and lettings</li></ul>
+      <ul className="valuation-points"><li>Sale and rental estimates</li><li>Two Dublin offices</li><li>Residential, commercial and lettings</li></ul>
       <div className="valuation-form-card"><ValuationForm initial={initial} offices={offices}/></div>
     </PageHeader>
     <main className="valuation-content">
@@ -53,7 +54,7 @@ export default async function ValuationPage({ searchParams }: { searchParams: Pr
       </div></div></section>
       <section className="valuation-commercial"><div className="wrap"><div><span className="eyebrow">Commercial property</span><h2>{copy.valuation.commercialTitle}</h2><p>{copy.valuation.commercialText}</p></div><ValuationCTA variant="primary" location="valuation-commercial-band" type="sell" topic="commercial">Request a commercial valuation</ValuationCTA></div></section>
       {advice.length > 0 && <section className="valuation-advice wrap"><span className="eyebrow">Property advice</span><h2>Guidance for your next move</h2><div className="valuation-advice-grid">{advice.map((item) => <a key={item.url} href={item.url}><span>{item.category}</span><h3>{item.title}</h3><p>{item.summary}</p></a>)}</div></section>}
-      <section className="valuation-offices wrap" aria-labelledby="valuation-offices-title"><div className="section-row"><div><span className="eyebrow">City Properties · Dublin</span><h2 id="valuation-offices-title">Our offices</h2></div><p>PSRA Licence No. 001363</p></div><div className="valuation-office-grid">{offices.map((office) => <article className="valuation-office-card" key={office.name}><span className="eyebrow">{office.area}</span><h3>{office.name}</h3><address>{office.address}</address><a className="text-link" href={office.directionsUrl} target="_blank" rel="noreferrer">{office.mapLabel} <span>↗</span></a></article>)}</div></section>
+      <section className="valuation-offices wrap" aria-labelledby="valuation-offices-title"><div className="section-row"><div><span className="eyebrow">City Properties · Dublin</span><h2 id="valuation-offices-title">Our offices</h2></div><p>PSRA Licence No. 001363</p></div><div className="valuation-office-grid">{offices.map((office) => <article className="valuation-office-card" key={office.name}><h3>{office.name}</h3><address><OfficeAddress office={office}/></address><a className="text-link" href={office.directionsUrl} target="_blank" rel="noreferrer">{office.mapLabel} <span>↗</span></a></article>)}</div></section>
     </main>
   </>;
 }

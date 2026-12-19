@@ -1,3 +1,4 @@
+import { OfficeAddress } from '@/components/site/office-address';
 import type { Office } from '@/data/site-content';
 import Image from 'next/image';
 import Link from 'next/link';
@@ -19,7 +20,7 @@ export function Footer({settings}:{settings:{telephone:string;email:string;offic
           {socials.map(([label,url])=><a key={label} href={url} target="_blank" rel="noreferrer">{label} <ArrowIcon/></a>)}
         </div>
         <div><h2>{copy.footer.discover}</h2>{copy.navigation.links.map(([label,href])=><Link data-cta={label==='Valuation'?'footer-discover':undefined} key={href} href={href}>{label}</Link>)}<Link href="/new-homes">{copy.navigation.newHomes}</Link></div>
-        <div><h2>{copy.footer.visit}</h2>{settings.offices.map((office,i)=><address key={i}>{office.address}<br/><a href={office.directionsUrl}>{office.mapLabel} ↗</a></address>)}</div>
+        <div><h2>{copy.footer.visit}</h2>{settings.offices.map((office,i)=><address key={i}><strong>{office.name}</strong><br/><OfficeAddress office={office}/><br/><a href={office.directionsUrl}>{office.mapLabel} ↗</a></address>)}</div>
         <div><h2>{copy.footer.getInTouch}</h2><a href="tel:+35314595941">{settings.telephone}</a><a href={'mailto:'+settings.email}>{settings.email}</a></div>
       </div>
       <div className="footer-bottom"><span>© {new Date().getFullYear()} {copy.footer.city}</span><span>{copy.footer.city} · Dublin</span><div><Link href="/privacy-policy">{copy.footer.privacy}</Link><Link href="/cookie-policy">{copy.footer.cookies}</Link><Link href="/terms">{copy.footer.terms}</Link></div></div>
